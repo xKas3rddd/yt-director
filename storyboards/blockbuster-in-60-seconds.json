@@ -1,0 +1,373 @@
+{
+  "project": {
+    "name": "Blockbuster in 60 Seconds",
+    "fps": 30,
+    "bpm": 120,
+    "resolution": [1920, 1080]
+  },
+  "audio": {
+    "source_file": "target/audio/narration.wav",
+    "duration_ms": 60000,
+    "transcript_segments": [
+      { "start_ms": 300, "end_ms": 5488, "text": "Today: how to make a blockbuster 3D video in sixty seconds.", "emphasis_words": ["blockbuster", "sixty"] },
+      { "start_ms": 5708, "end_ms": 10941, "text": "Step one: acquire a serious, expensive 3D asset.", "emphasis_words": ["serious", "expensive"] },
+      { "start_ms": 11161, "end_ms": 16709, "text": "Then immediately put a rubber duck next to it. The contrast creates artisanal tension.", "emphasis_words": ["duck", "artisanal"] },
+      { "start_ms": 16929, "end_ms": 24178, "text": "Step two: cinematic lighting. Three softboxes and one mildly dramatic cheese wheel.", "emphasis_words": ["cinematic", "cheese"] },
+      { "start_ms": 24398, "end_ms": 31070, "text": "Step three: keyframe something bold. If physics disagrees, yeet the physics engine.", "emphasis_words": ["bold", "yeet"] },
+      { "start_ms": 31290, "end_ms": 36954, "text": "Step four: dynamic camera work. Never let the lens touch the duck. It bites.", "emphasis_words": ["dynamic", "bites"] },
+      { "start_ms": 37174, "end_ms": 43896, "text": "Step five: render on a potato. Watch the progress bar contemplate its existence.", "emphasis_words": ["potato", "contemplate"] },
+      { "start_ms": 44116, "end_ms": 50066, "text": "Wait, it's done? In sixty seconds? With full 1080p and everything?", "emphasis_words": ["done", "1080p"] },
+      { "start_ms": 50286, "end_ms": 55445, "text": "Apparently the secret was hiring a duck. The marble bust is now its intern.", "emphasis_words": ["duck", "intern"] },
+      { "start_ms": 55665, "end_ms": 58927, "text": "Like and subscribe, or the cheese wheel finds you.", "emphasis_words": ["subscribe", "cheese"] }
+    ]
+  },
+  "style_profile": {
+    "tone": "playful",
+    "mix_styles": true,
+    "max_shot_duration_ms": 5500,
+    "lighting_preset": "studio_neutral"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start_ms": 0,
+      "end_ms": 2600,
+      "beat_label": "cold open clapper slam",
+      "visual_gag": "Giant clapperboard slams shut in the first 0.3 s, then yeets itself off-frame as the title card lands",
+      "assets": [
+        { "alias": "clapper", "source": "procedural", "search_query": "film clapperboard", "local_glb_path": "src/models.py#make_clapper", "style_tag": "stylized", "target_scale_m": 1.1, "position_m": [0.0, 0.65, 0.0], "rotation_deg": [0, 0, 0] }
+      ],
+      "camera": { "rig_type": "crash_zoom", "focal_mm": 28, "f_stop": 2.8, "eye_m": [0.0, 1.15, 4.0], "target_m": [0.0, 0.7, 0.0] },
+      "animations": [
+        { "asset_alias": "clapper", "action": "slam_in", "easing": "overshoot", "start_ms": 120, "end_ms": 320 },
+        { "asset_alias": "clapper", "action": "yeet_out", "easing": "ease_in_out", "start_ms": 2150, "end_ms": 2600 }
+      ],
+      "text_overlay": { "enabled": true, "text": "60 SECONDS OF UNNECESSARY 3D", "style": "impact_slam" }
+    },
+    {
+      "id": "S02",
+      "start_ms": 2600,
+      "end_ms": 5860,
+      "beat_label": "step one: expensive asset",
+      "visual_gag": "Marble bust slam-drops onto pedestal inside a god-ray; $999,999 price tag punchline",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "search_query": "marble column pedestal", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "search_query": "classical marble bust", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 4.6, 0.0] },
+        { "alias": "beam", "source": "procedural", "search_query": "light god ray", "local_glb_path": "src/models.py#make_beam", "style_tag": "primitive", "target_scale_m": 3.8, "position_m": [-0.85, 4.2, 0.0] }
+      ],
+      "camera": { "rig_type": "orbit", "focal_mm": 40, "f_stop": 2.8, "eye_m": [-2.5, 2.05, 4.2], "target_m": [-0.85, 1.15, 0.0] },
+      "animations": [
+        { "asset_alias": "bust", "action": "slam_in", "easing": "overshoot", "start_ms": 4950, "end_ms": 5860 }
+      ],
+      "text_overlay": { "enabled": true, "text": "STEP 1: A SERIOUS, EXPENSIVE 3D ASSET", "style": "kinetic_pop" }
+    },
+    {
+      "id": "S03",
+      "start_ms": 5860,
+      "end_ms": 8800,
+      "beat_label": "pretentious hero close-up",
+      "visual_gag": "Slow reverent push-in on the smug marble face; it wobbles from the landing and eyebrows rise",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] }
+      ],
+      "camera": { "rig_type": "orbit", "focal_mm": 76, "f_stop": 2.0, "eye_m": [-1.5, 1.72, 2.4], "target_m": [-0.85, 1.62, 0.0] },
+      "animations": [
+        { "asset_alias": "bust", "action": "wobble", "easing": "spring", "start_ms": 5860, "end_ms": 6800 }
+      ],
+      "text_overlay": { "enabled": true, "text": "$999,999 OF ART", "style": "caption_card" }
+    },
+    {
+      "id": "S04",
+      "start_ms": 8800,
+      "end_ms": 11160,
+      "beat_label": "enter the duck",
+      "visual_gag": "Rubber duck waddles into frame like it owns the gallery; bust sweats on cue",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "search_query": "rubber duck", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [4.6, 0.0, 0.8], "rotation_deg": [0, -11, 7] }
+      ],
+      "camera": { "rig_type": "dutch_tilt", "focal_mm": 40, "f_stop": 2.8, "eye_m": [0.15, 1.65, 4.7], "target_m": [0.0, 1.1, 0.0] },
+      "animations": [
+        { "asset_alias": "duck", "action": "slide", "easing": "ease_in_out", "start_ms": 10400, "end_ms": 11160 }
+      ],
+      "text_overlay": { "enabled": true, "text": "AND THEN...", "style": "caption_card" }
+    },
+    {
+      "id": "S05",
+      "start_ms": 11160,
+      "end_ms": 13710,
+      "beat_label": "duck slams the contrast",
+      "visual_gag": "Duck leap-slams down beside the artwork with a springy squash and flapping wings",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [2.9, 1.9, 0.8] }
+      ],
+      "camera": { "rig_type": "crash_zoom", "focal_mm": 32, "f_stop": 2.2, "eye_m": [1.4, 1.15, 3.6], "target_m": [0.8, 0.35, 0.3] },
+      "animations": [
+        { "asset_alias": "duck", "action": "slam_in", "easing": "spring", "start_ms": 11160, "end_ms": 11620 }
+      ],
+      "text_overlay": { "enabled": true, "text": "THE RUBBER DUCK", "style": "impact_slam" }
+    },
+    {
+      "id": "S06",
+      "start_ms": 13710,
+      "end_ms": 16710,
+      "beat_label": "artisanal tension meter",
+      "visual_gag": "Tension gauge needle pegs into the red, exclamation marks bounce, confetti cannon detonates",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "gauge", "source": "procedural", "search_query": "analog dial gauge", "local_glb_path": "src/models.py#make_gauge", "style_tag": "stylized", "target_scale_m": 0.72, "position_m": [0.0, 1.15, 0.62] },
+        { "alias": "bang", "source": "procedural", "local_glb_path": "src/models.py#make_exclamation", "style_tag": "primitive", "target_scale_m": 0.6, "position_m": [-0.85, 2.25, 0.3] }
+      ],
+      "camera": { "rig_type": "dutch_tilt", "focal_mm": 46, "f_stop": 2.2, "eye_m": [-0.1, 1.45, 3.25], "target_m": [0.0, 0.95, 0.2] },
+      "animations": [
+        { "asset_alias": "gauge", "action": "scale_pop", "easing": "overshoot", "start_ms": 13710, "end_ms": 14260 },
+        { "asset_alias": "bang", "action": "scale_pop", "easing": "overshoot", "start_ms": 13810, "end_ms": 14430 }
+      ],
+      "text_overlay": { "enabled": true, "text": "ARTISANAL TENSION", "style": "impact_slam" }
+    },
+    {
+      "id": "S07",
+      "start_ms": 16710,
+      "end_ms": 20130,
+      "beat_label": "step two: cinematic lighting",
+      "visual_gag": "Three studio softboxes slam-in from the sky one after another around the duo",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "softbox_a", "source": "procedural", "search_query": "studio softbox light", "local_glb_path": "src/models.py#make_softbox", "style_tag": "stylized", "target_scale_m": 1.7, "position_m": [-2.05, 0.0, -0.55], "rotation_deg": [0, -20, 0] },
+        { "alias": "softbox_b", "source": "procedural", "local_glb_path": "src/models.py#make_softbox", "style_tag": "stylized", "target_scale_m": 1.7, "position_m": [2.15, 0.0, -0.55], "rotation_deg": [0, 20, 0] },
+        { "alias": "softbox_c", "source": "procedural", "local_glb_path": "src/models.py#make_softbox", "style_tag": "stylized", "target_scale_m": 1.7, "position_m": [0.0, 0.0, -2.35] }
+      ],
+      "camera": { "rig_type": "orbit", "focal_mm": 36, "f_stop": 3.2, "eye_m": [-3.7, 2.45, 4.5], "target_m": [0.0, 0.95, 0.0] },
+      "animations": [
+        { "asset_alias": "softbox_a", "action": "slam_in", "easing": "spring", "start_ms": 16850, "end_ms": 17550 },
+        { "asset_alias": "softbox_b", "action": "slam_in", "easing": "spring", "start_ms": 16990, "end_ms": 17690 },
+        { "asset_alias": "softbox_c", "action": "slam_in", "easing": "spring", "start_ms": 17130, "end_ms": 17830 }
+      ],
+      "text_overlay": { "enabled": true, "text": "STEP 2: CINEMATIC LIGHTING", "style": "kinetic_pop" }
+    },
+    {
+      "id": "S08",
+      "start_ms": 20130,
+      "end_ms": 24180,
+      "beat_label": "mildly dramatic cheese wheel",
+      "visual_gag": "Cheese wheel rolls in under its own spotlight wearing nothing but confidence; duck dons sunglasses",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "cheese", "source": "procedural", "search_query": "swiss cheese wheel", "local_glb_path": "src/models.py#make_cheese", "style_tag": "stylized", "target_scale_m": 1.12, "position_m": [5.2, 0.56, -0.6] },
+        { "alias": "beam", "source": "procedural", "local_glb_path": "src/models.py#make_beam", "style_tag": "primitive", "target_scale_m": 2.9, "position_m": [1.85, 3.1, -0.6] }
+      ],
+      "camera": { "rig_type": "handheld_shake", "focal_mm": 48, "f_stop": 2.5, "eye_m": [2.85, 0.55, 4.6], "target_m": [1.35, 0.75, -0.2] },
+      "animations": [
+        { "asset_alias": "cheese", "action": "slide", "easing": "ease_in_out", "start_ms": 20130, "end_ms": 21280 }
+      ],
+      "text_overlay": { "enabled": true, "text": "ONE MILDLY DRAMATIC CHEESE WHEEL", "style": "caption_card" }
+    },
+    {
+      "id": "S09",
+      "start_ms": 24180,
+      "end_ms": 26200,
+      "beat_label": "duck yeets the cheese",
+      "visual_gag": "Duck crouches, then boots the cheese wheel into low orbit; whip pan chases it",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "cheese", "source": "procedural", "local_glb_path": "src/models.py#make_cheese", "style_tag": "stylized", "target_scale_m": 1.12, "position_m": [2.0, 0.56, -0.9] }
+      ],
+      "camera": { "rig_type": "whip_pan", "focal_mm": 42, "f_stop": 2.5, "eye_m": [0.3, 1.05, 4.3], "target_m": [0.95, 0.8, -0.1] },
+      "animations": [
+        { "asset_alias": "duck", "action": "bounce", "easing": "spring", "start_ms": 24400, "end_ms": 25560 },
+        { "asset_alias": "cheese", "action": "yeet_out", "easing": "linear", "start_ms": 25560, "end_ms": 26200 }
+      ],
+      "text_overlay": { "enabled": true, "text": "STEP 3: KEYFRAME BOLD", "style": "kinetic_pop" }
+    },
+    {
+      "id": "S10",
+      "start_ms": 26200,
+      "end_ms": 30700,
+      "beat_label": "physics engine: fired",
+      "visual_gag": "A little physics-bot marches in to object; duck uppercuts it straight into the stratosphere",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "physics_bot", "source": "procedural", "search_query": "physics engine robot", "local_glb_path": "src/models.py#make_physics_bot", "style_tag": "stylized", "target_scale_m": 0.42, "position_m": [-1.7, 0.0, 1.35] }
+      ],
+      "camera": { "rig_type": "handheld_shake", "focal_mm": 44, "f_stop": 2.5, "eye_m": [1.2, 1.9, 3.8], "target_m": [0.25, 0.75, 0.85] },
+      "animations": [
+        { "asset_alias": "physics_bot", "action": "slide", "easing": "linear", "start_ms": 26200, "end_ms": 28300 },
+        { "asset_alias": "physics_bot", "action": "yeet_out", "easing": "linear", "start_ms": 28500, "end_ms": 29850 }
+      ],
+      "text_overlay": { "enabled": true, "text": "PHYSICS ENGINE: FIRED", "style": "impact_slam" }
+    },
+    {
+      "id": "S11",
+      "start_ms": 30700,
+      "end_ms": 33400,
+      "beat_label": "duck becomes director",
+      "visual_gag": "Duck scale-pops into a director's cap and barks orders; bust is demoted to intern",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] }
+      ],
+      "camera": { "rig_type": "orbit", "focal_mm": 55, "f_stop": 2.2, "eye_m": [-1.05, 0.71, 2.2], "target_m": [0.8, 0.42, 0.3] },
+      "animations": [
+        { "asset_alias": "duck", "action": "scale_pop", "easing": "overshoot", "start_ms": 31450, "end_ms": 31950 }
+      ],
+      "text_overlay": { "enabled": true, "text": "STEP 4: DYNAMIC CAMERA WORK", "style": "kinetic_pop" }
+    },
+    {
+      "id": "S12",
+      "start_ms": 33400,
+      "end_ms": 36954,
+      "beat_label": "the lens gets bitten",
+      "visual_gag": "Camera lens dollies way too close to the duck's beak; duck chomps it and the lens flees skyward",
+      "assets": [
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "camera_lens", "source": "procedural", "search_query": "camera lens", "local_glb_path": "src/models.py#make_camera_lens", "style_tag": "stylized", "target_scale_m": 0.24, "position_m": [0.82, 0.44, 3.7] }
+      ],
+      "camera": { "rig_type": "dutch_tilt", "focal_mm": 82, "f_stop": 1.8, "eye_m": [0.95, 0.95, 2.35], "target_m": [0.8, 0.48, 0.35] },
+      "animations": [
+        { "asset_alias": "camera_lens", "action": "slide", "easing": "ease_in_out", "start_ms": 33500, "end_ms": 35460 },
+        { "asset_alias": "duck", "action": "wobble", "easing": "spring", "start_ms": 35490, "end_ms": 36200 },
+        { "asset_alias": "camera_lens", "action": "yeet_out", "easing": "ease_in_out", "start_ms": 35490, "end_ms": 36200 }
+      ],
+      "text_overlay": { "enabled": true, "text": "CHOMP!", "style": "impact_slam" }
+    },
+    {
+      "id": "S13",
+      "start_ms": 36954,
+      "end_ms": 40600,
+      "beat_label": "step five: render on a potato",
+      "visual_gag": "A sweating potato with googly eyes and a cooling fan starts rendering at a heroic 3%",
+      "assets": [
+        { "alias": "potato", "source": "procedural", "search_query": "potato render farm", "local_glb_path": "src/models.py#make_potato", "style_tag": "stylized", "target_scale_m": 0.55, "position_m": [0.0, 0.0, 0.0] },
+        { "alias": "progress_bar", "source": "procedural", "local_glb_path": "src/models.py#make_progress_bar", "style_tag": "primitive", "target_scale_m": 1.72, "position_m": [0.0, 0.78, 0.55] }
+      ],
+      "camera": { "rig_type": "handheld_shake", "focal_mm": 48, "f_stop": 2.5, "eye_m": [0.0, 1.15, 3.55], "target_m": [0.0, 0.62, 0.0] },
+      "animations": [
+        { "asset_alias": "progress_bar", "action": "wobble", "easing": "linear", "start_ms": 37174, "end_ms": 40600 }
+      ],
+      "text_overlay": { "enabled": true, "text": "STEP 5: RENDER ON A POTATO", "style": "kinetic_pop" }
+    },
+    {
+      "id": "S14",
+      "start_ms": 40600,
+      "end_ms": 44320,
+      "beat_label": "potato overheats, render completes",
+      "visual_gag": "Potato catches fire, progress bar snaps to 100% with an overshoot bounce, confetti everywhere",
+      "assets": [
+        { "alias": "potato", "source": "procedural", "local_glb_path": "src/models.py#make_potato", "style_tag": "stylized", "target_scale_m": 0.55, "position_m": [0.0, 0.0, 0.0] },
+        { "alias": "progress_bar", "source": "procedural", "local_glb_path": "src/models.py#make_progress_bar", "style_tag": "primitive", "target_scale_m": 1.72, "position_m": [0.0, 1.42, 0.05] },
+        { "alias": "smoke", "source": "procedural", "local_glb_path": "src/models.py#make_smoke", "style_tag": "primitive", "target_scale_m": 0.3, "position_m": [0.0, 0.55, 0.0] }
+      ],
+      "camera": { "rig_type": "crash_zoom", "focal_mm": 72, "f_stop": 2.0, "eye_m": [0.0, 1.35, 1.85], "target_m": [0.0, 1.0, 0.0] },
+      "animations": [
+        { "asset_alias": "potato", "action": "wobble", "easing": "linear", "start_ms": 41200, "end_ms": 44320 },
+        { "asset_alias": "progress_bar", "action": "scale_pop", "easing": "overshoot", "start_ms": 44220, "end_ms": 44320 }
+      ],
+      "text_overlay": { "enabled": true, "text": "3%... 3%... 3%...", "style": "caption_card" }
+    },
+    {
+      "id": "S15",
+      "start_ms": 44320,
+      "end_ms": 47300,
+      "beat_label": "victory hops",
+      "visual_gag": "Duck and bust victory-hop in sync under a full progress bar and endless confetti",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "cheese", "source": "procedural", "local_glb_path": "src/models.py#make_cheese", "style_tag": "stylized", "target_scale_m": 1.12, "position_m": [2.6, 0.56, -1.7] }
+      ],
+      "camera": { "rig_type": "orbit", "focal_mm": 40, "f_stop": 2.8, "eye_m": [-0.85, 2.47, 4.0], "target_m": [0.0, 1.05, 0.0] },
+      "animations": [
+        { "asset_alias": "duck", "action": "bounce", "easing": "linear", "start_ms": 44320, "end_ms": 47300 },
+        { "asset_alias": "bust", "action": "bounce", "easing": "linear", "start_ms": 44320, "end_ms": 47300 }
+      ],
+      "text_overlay": { "enabled": true, "text": "WAIT... IT'S DONE?!", "style": "impact_slam" }
+    },
+    {
+      "id": "S16",
+      "start_ms": 47300,
+      "end_ms": 50290,
+      "beat_label": "the secret: hire a duck",
+      "visual_gag": "Duck takes the pedestal spotlight while the bust stands beside it wearing a tiny intern bowtie",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [0.7, 0.0, 0.15] },
+        { "alias": "cheese", "source": "procedural", "local_glb_path": "src/models.py#make_cheese", "style_tag": "stylized", "target_scale_m": 1.12, "position_m": [2.3, 0.56, -1.8] }
+      ],
+      "camera": { "rig_type": "dutch_tilt", "focal_mm": 44, "f_stop": 2.5, "eye_m": [-0.30, 1.30, 3.85], "target_m": [-0.25, 1.2, 0.0] },
+      "animations": [
+        { "asset_alias": "duck", "action": "wobble", "easing": "linear", "start_ms": 47300, "end_ms": 50290 }
+      ],
+      "text_overlay": { "enabled": true, "text": "THE SECRET: HIRE A DUCK", "style": "kinetic_pop" }
+    },
+    {
+      "id": "S17",
+      "start_ms": 50290,
+      "end_ms": 53200,
+      "beat_label": "bust now works for the duck",
+      "visual_gag": "Duck hops a mic-drop bounce; intern bust tilts under the workload and sweats marble sweat",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [0.7, 0.0, 0.15] }
+      ],
+      "camera": { "rig_type": "orbit", "focal_mm": 50, "f_stop": 2.5, "eye_m": [-1.35, 1.66, 3.15], "target_m": [-0.3, 1.15, 0.0] },
+      "animations": [
+        { "asset_alias": "duck", "action": "bounce", "easing": "overshoot", "start_ms": 50590, "end_ms": 51050 }
+      ],
+      "text_overlay": { "enabled": true, "text": "THE BUST IS NOW ITS INTERN", "style": "caption_card" }
+    },
+    {
+      "id": "S18",
+      "start_ms": 53200,
+      "end_ms": 56650,
+      "beat_label": "like and subscribe",
+      "visual_gag": "Duck flaps at the camera under a LIKE & SUBSCRIBE banner; confetti keeps falling",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [-0.85, 1.0, 0.0] }
+      ],
+      "camera": { "rig_type": "crash_zoom", "focal_mm": 90, "f_stop": 1.8, "eye_m": [-0.75, 1.78, 2.05], "target_m": [-0.85, 1.55, 0.0] },
+      "animations": [
+        { "asset_alias": "duck", "action": "wobble", "easing": "linear", "start_ms": 53200, "end_ms": 56650 }
+      ],
+      "text_overlay": { "enabled": true, "text": "LIKE & SUBSCRIBE", "style": "kinetic_pop" }
+    },
+    {
+      "id": "S19",
+      "start_ms": 56650,
+      "end_ms": 60000,
+      "beat_label": "the cheese wheel finds you",
+      "visual_gag": "Cheese wheel charges the camera, everyone dives, smash cut to cheese hero shot: SUBSCRIBE or else",
+      "assets": [
+        { "alias": "pedestal", "source": "procedural", "local_glb_path": "src/models.py#make_pedestal", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 0.0, 0.0] },
+        { "alias": "bust", "source": "procedural", "local_glb_path": "src/models.py#make_bust", "style_tag": "stylized", "target_scale_m": 1.0, "position_m": [-0.85, 1.0, 0.0] },
+        { "alias": "duck", "source": "procedural", "local_glb_path": "src/models.py#make_duck", "style_tag": "stylized", "target_scale_m": 0.86, "position_m": [0.8, 0.0, 0.3] },
+        { "alias": "cheese", "source": "procedural", "local_glb_path": "src/models.py#make_cheese", "style_tag": "stylized", "target_scale_m": 1.5, "position_m": [4.6, 0.56, -0.8] }
+      ],
+      "camera": { "rig_type": "whip_pan", "focal_mm": 40, "f_stop": 2.5, "eye_m": [0.0, 0.95, 4.2], "target_m": [0.0, 0.8, 0.0] },
+      "animations": [
+        { "asset_alias": "cheese", "action": "slide", "easing": "ease_in_out", "start_ms": 56650, "end_ms": 57770 },
+        { "asset_alias": "duck", "action": "yeet_out", "easing": "ease_in_out", "start_ms": 57150, "end_ms": 57750 },
+        { "asset_alias": "cheese", "action": "spin", "easing": "linear", "start_ms": 58300, "end_ms": 60000 }
+      ],
+      "text_overlay": { "enabled": true, "text": "SUBSCRIBE OR THE CHEESE WHEEL FINDS YOU", "style": "impact_slam" }
+    }
+  ]
+}
