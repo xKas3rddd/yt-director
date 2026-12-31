@@ -463,12 +463,32 @@ class Renderer:
 
 import ctypes
 import os
+import shutil
+import subprocess
+import sys
 
-_LIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "target", "libraster.so")
-if not os.path.exists(_LIB_PATH):
-    _LIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "target", "libraster.dll")
-if not os.path.exists(_LIB_PATH):
-    _LIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "target", "libraster.dylib")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_TARGET = os.path.join(_HERE, "..", "target")
+os.makedirs(_TARGET, exist_ok=True)
+_NAMES = ("libraster.so", "libraster.dll", "libraster.dylib")
+_LIB_PATH = next((os.path.join(_TARGET, n) for n in _NAMES
+                  if os.path.exists(os.path.join(_TARGET, n))), None)
+
+if _LIB_PATH is None:
+    # First run on a fresh machine: compile the rasterizer from src/raster.c.
+    cc = next((c for c in ("gcc", "clang", "cc") if shutil.which(c)), None)
+    if cc is None:
+        raise OSError(
+            "target/libraster.* is missing and no C compiler (gcc/clang/cc) "
+            "was found on PATH. Install one (Windows: MSYS2/WinLibs gcc; "
+            "macOS: xcode-select --install; Linux: apt install gcc), or "
+            "compile manually: gcc -O3 -shared -fPIC -o target/libraster.so src/raster.c"
+        )
+    ext = ".dll" if os.name == "nt" else (".dylib" if sys.platform == "darwin" else ".so")
+    _LIB_PATH = os.path.join(_TARGET, "libraster" + ext)
+    subprocess.run([cc, "-O3", "-shared", "-fPIC", "-o", _LIB_PATH,
+                    os.path.join(_HERE, "raster.c")], check=True)
+
 _LIB = ctypes.CDLL(_LIB_PATH)
 _LIB.raster_frame.argtypes = [
     ctypes.c_int, ctypes.c_int, ctypes.c_int,
