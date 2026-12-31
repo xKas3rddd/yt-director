@@ -1,0 +1,21 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Build and render output (Bloodshot)
+target/
+build/
+dist/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+
+# Local caches and downloaded 3D assets
+assets/local/
+.cache/

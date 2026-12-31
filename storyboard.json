@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BloodshotYouTubeStoryboard",
+  "type": "object",
+  "required": ["project", "audio", "style_profile", "shots"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "fps", "bpm", "resolution"],
+      "properties": {
+        "name": { "type": "string" },
+        "fps": { "type": "integer", "enum": [30, 60] },
+        "bpm": { "type": "number", "description": "Drives Bloodshot BeatGrid clock" },
+        "resolution": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["source_file", "duration_ms", "transcript_segments"],
+      "properties": {
+        "source_file": { "type": "string" },
+        "duration_ms": { "type": "integer" },
+        "transcript_segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["start_ms", "end_ms", "text"],
+            "properties": {
+              "start_ms": { "type": "integer" },
+              "end_ms": { "type": "integer" },
+              "text": { "type": "string" },
+              "emphasis_words": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "style_profile": {
+      "type": "object",
+      "properties": {
+        "tone": { "type": "string", "enum": ["playful", "chaotic", "deadpan", "exaggerated"] },
+        "mix_styles": { "type": "boolean", "description": "Allow mixing low-poly, realistic, and stylized glTF assets" },
+        "max_shot_duration_ms": { "type": "integer", "default": 5500 },
+        "lighting_preset": { "type": "string", "enum": ["studio_neutral", "daylight", "chaotic_neon"] }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start_ms", "end_ms", "beat_label", "visual_gag", "assets", "camera", "animations"],
+        "properties": {
+          "id": { "type": "string" },
+          "start_ms": { "type": "integer" },
+          "end_ms": { "type": "integer" },
+          "beat_label": { "type": "string" },
+          "visual_gag": { "type": "string" },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["alias", "source", "local_glb_path", "target_scale_m", "position_m"],
+              "properties": {
+                "alias": { "type": "string" },
+                "source": { "type": "string", "enum": ["sketchfab", "polyhaven", "cgtrader", "freegameassets", "blendkit", "procedural"] },
+                "search_query": { "type": "string" },
+                "local_glb_path": { "type": "string", "description": "Pre-converted .glb path on disk" },
+                "style_tag": { "type": "string", "enum": ["realistic", "low-poly", "stylized", "primitive"] },
+                "target_scale_m": { "type": "number", "description": "Normalize largest bounding box dimension to SI metres" },
+                "position_m": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+                "rotation_deg": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+              }
+            }
+          },
+          "camera": {
+            "type": "object",
+            "required": ["rig_type", "focal_mm", "eye_m", "target_m"],
+            "properties": {
+              "rig_type": { "type": "string", "enum": ["static", "whip_pan", "crash_zoom", "dutch_tilt", "orbit", "handheld_shake"] },
+              "focal_mm": { "type": "number" },
+              "f_stop": { "type": "number" },
+              "eye_m": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+              "target_m": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+            }
+          },
+          "animations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["asset_alias", "action", "start_ms", "end_ms"],
+              "properties": {
+                "asset_alias": { "type": "string" },
+                "action": { "type": "string", "enum": ["bounce", "spin", "slam_in", "wobble", "scale_pop", "yeet_out", "slide"] },
+                "easing": { "type": "string", "enum": ["spring", "overshoot", "linear", "ease_in_out"] },
+                "start_ms": { "type": "integer" },
+                "end_ms": { "type": "integer" }
+              }
+            }
+          },
+          "text_overlay": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "text": { "type": "string" },
+              "style": { "type": "string", "enum": ["kinetic_pop", "caption_card", "impact_slam"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
