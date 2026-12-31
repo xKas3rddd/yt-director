@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -20,15 +21,53 @@ import render3d as R
 import models as M
 
 W, H, FPS, DURATION = 1920, 1080, 30, 60.0
-FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+
+# Cross-platform font candidates: DejaVu on Linux, Arial/Helvetica on
+# macOS, Arial/Segoe on Windows, PIL builtin as last resort.
+_FONT_CANDIDATES_BOLD = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+    "/Library/Fonts/Arial Bold.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
+    "C:/Windows/Fonts/arialbd.ttf",
+    "C:/Windows/Fonts/segoeuib.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+]
+_FONT_CANDIDATES_MONO = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+    "/usr/share/fonts/dejavu/DejaVuSansMono-Bold.ttf",
+    "/System/Library/Fonts/Menlo.ttc",
+    "/System/Library/Fonts/Monaco.ttf",
+    "C:/Windows/Fonts/consolab.ttf",
+    "C:/Windows/Fonts/courbd.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
+]
+
+
+def _find_font(candidates):
+    for p in candidates:
+        if os.path.exists(p):
+            return p
+    return None
+
+
+FONT_BOLD = _find_font(_FONT_CANDIDATES_BOLD)
+FONT_MONO = _find_font(_FONT_CANDIDATES_MONO)
 _FONTS = {}
 
 
 def font(size, mono=False):
     key = (size, mono)
     if key not in _FONTS:
-        _FONTS[key] = ImageFont.truetype(FONT_MONO if mono else FONT_BOLD, size)
+        path = FONT_MONO if mono else FONT_BOLD
+        if path:
+            _FONTS[key] = ImageFont.truetype(path, size)
+        else:
+            try:
+                _FONTS[key] = ImageFont.load_default(size=size)
+            except TypeError:
+                _FONTS[key] = ImageFont.load_default()
     return _FONTS[key]
 
 
@@ -886,7 +925,11 @@ def render_full():
     import imageio_ffmpeg
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     if not os.path.exists("target/libraster.so"):
-        subprocess.run(["gcc", "-O3", "-shared", "-fPIC", "-o", "target/libraster.so", "src/raster.c"], check=True)
+        cc = next((c for c in ("gcc", "clang", "cc") if shutil.which(c)), None)
+        if cc is None:
+            raise SystemExit("No C compiler found (need gcc, clang, or cc on PATH). "
+                             "On Windows install MSYS2/WinLibs gcc; on macOS: xcode-select --install.")
+        subprocess.run([cc, "-O3", "-shared", "-fPIC", "-o", "target/libraster.so", "src/raster.c"], check=True)
     mid = 900
     p1 = subprocess.Popen([sys.executable, __file__, "--chunk", "0", str(mid), "target/chunk0.mp4"])
     p2 = subprocess.Popen([sys.executable, __file__, "--chunk", str(mid), "1800", "target/chunk1.mp4"])

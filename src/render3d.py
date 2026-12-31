@@ -464,7 +464,12 @@ class Renderer:
 import ctypes
 import os
 
-_LIB = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "target", "libraster.so"))
+_LIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "target", "libraster.so")
+if not os.path.exists(_LIB_PATH):
+    _LIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "target", "libraster.dll")
+if not os.path.exists(_LIB_PATH):
+    _LIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "target", "libraster.dylib")
+_LIB = ctypes.CDLL(_LIB_PATH)
 _LIB.raster_frame.argtypes = [
     ctypes.c_int, ctypes.c_int, ctypes.c_int,
     ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
